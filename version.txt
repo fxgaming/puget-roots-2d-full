@@ -1,5 +1,5 @@
-sha: 3da11431aa82fb8b5c76ec69d0cfc24f14fefa07
-sha_short: 3da1143
+sha: 13b39202abbc342dd55cd4a20e48255581577592
+sha_short: 13b3920
 branch: agent/puget-roots-2d-full
-built_utc: 2026-12-25T16:31:43Z
-built_pacific: 2026-12-25 08:31:43 PST
+built_utc: 2026-12-25T20:53:45Z
+built_pacific: 2026-12-25 12:53:45 PST
