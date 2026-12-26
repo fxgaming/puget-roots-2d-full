@@ -3,7 +3,7 @@
 	<head>
 		<meta name="robots" content="noindex, nofollow">
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,9 +17,10 @@ html, body {
 	margin: 0;
 	padding: 0;
 	border: 0;
-	width: 100vw;
-	height: 100vh;
-	height: 100dvh;
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	max-height: 100%;
 	background: #000;
 	color: white;
 	overflow: hidden;
@@ -38,7 +39,8 @@ html {
 
 #canvas {
 	display: block;
-	position: absolute;
+	position: fixed;
+	inset: 0;
 	left: 0;
 	top: 0;
 	margin: 0;
@@ -46,9 +48,10 @@ html {
 	border: 0;
 	/* Godot (canvas_resize_policy = adaptive) sets the exact size from window.innerWidth/innerHeight;
 	   these are the pre-boot fallback so there is never a letterboxed frame. */
-	width: 100vw;
-	height: 100vh;
-	height: 100dvh;
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	max-height: 100%;
 	background: #000;
 	/* CIE-10: no scroll / zoom / selection / long-press callout on the canvas (iOS Home Screen app). */
 	touch-action: none;
@@ -293,8 +296,16 @@ html {
 	/* ---------- Resize tracking (iframe on itch, orientation change, Safari toolbars) ---------- */
 	var lw = 0, lh = 0;
 	function pump() {
-		if (win.innerWidth !== lw || win.innerHeight !== lh) {
-			lw = win.innerWidth; lh = win.innerHeight;
+		var vv = win.visualViewport;
+		var cw = Math.floor(vv ? vv.width : win.innerWidth);
+		var ch = Math.floor(vv ? vv.height : win.innerHeight);
+		var canvas = doc.getElementById('canvas');
+		if (canvas && cw > 0 && ch > 0) {
+			canvas.style.width = cw + 'px';
+			canvas.style.height = ch + 'px';
+		}
+		if (cw !== lw || ch !== lh) {
+			lw = cw; lh = ch;
 			win.dispatchEvent(new Event('resize'));
 		}
 	}
@@ -343,7 +354,7 @@ html {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34777388,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34779980,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
