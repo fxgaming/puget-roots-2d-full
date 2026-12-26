@@ -8,9 +8,10 @@
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 		<meta name="apple-mobile-web-app-title" content="Puget Roots">
-		<meta name="theme-color" content="#000000">
+		<meta name="theme-color" content="#121614">
 		<meta name="format-detection" content="telephone=no">
 		<link rel="manifest" href="manifest.webmanifest">
+		<link rel="icon" href="data:,">
 		<title>Puget Roots</title>
 		<style>
 html, body {
@@ -21,7 +22,7 @@ html, body {
 	height: 100%;
 	max-width: 100%;
 	max-height: 100%;
-	background: #000;
+	background: #121614;
 	color: white;
 	overflow: hidden;
 	overscroll-behavior: none;
@@ -52,7 +53,7 @@ html {
 	height: 100%;
 	max-width: 100%;
 	max-height: 100%;
-	background: #000;
+	background: #121614;
 	/* CIE-10: no scroll / zoom / selection / long-press callout on the canvas (iOS Home Screen app). */
 	touch-action: none;
 	-webkit-user-select: none;
@@ -77,7 +78,7 @@ html {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #121614;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -128,10 +129,165 @@ html {
 	text-align: center;
 	z-index: 1;
 }
+/* ---------- CIE-17 Beat 0: deep-pine #121614 preloader (4-beat live-world startup) ---------- */
+@font-face {
+	font-family: 'Puget Pixel';
+	src: url(data:font/woff;base64,d09GRgABAAAAAAlkAAwAAAAAFPgAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAAJOAAAACkAAAAquPq49E9TLzIAAAeMAAAARQAAAGBlfHlLY21hcAAAB9QAAABUAAAAcEGI4tFnYXNwAAAJMAAAAAgAAAAIAAAAEGdseWYAAAEcAAAFSQAAD2YVmQiwaGVhZAAABxQAAAA2AAAANgh1R95oaGVhAAAHcAAAABoAAAAkBKcD6mhtdHgAAAdMAAAAJAAAAIwKQQLubG9jYQAABogAAACMAAAAjH5agpFtYXhwAAAGaAAAAB0AAAAgAFoAXm5hbWUAAAgoAAAA9AAAAgosyELicG9zdAAACRwAAAATAAAAIP+4ADJ4nJ1XTYvjRhBt2SzDMF5MjxFDWEIQQoScQhBiftSe5qRT/wCffNr/mJNPOjVrk/eqqj8kTyBkjOUxdFVXvXr1qux2zrmw/77/2x3dm3OTH6dx6tqxHX2PT99N/dS3fQjNHEK8n/kRwu6Dz9slxmaOIbh99vICPyf6oY9e3k03dfDT7a40uh+amW7uZxiEiFezRHhyTfbxzbl3XptjkRA8YproL9JNs4SIf6J+kaDg+8yn21XR5FiQD2wHuEBivSZwP9MF4zBTOKrieFHb9Np/v12a5X6ArUVenX2uzvp0Us/dz9W5t3VuneUFrH1UZGFGUOacF0KDk4PbRjb6Du8eT1YhCqBE9ucPoovToZx+n7SevA2g7a4EjiDcLpuMGd3YiucWgUh9Gdf19lqf/FUjYBZalV6qzZdShmaxKgtjC9VfdFWEX3Av80FsKCzgW90lNRTfk5SPlQSCcoNcwQKGgLwXwHD41BL1l8JPn1gSskhmrphzFCy8MBA3DuCwMV8pnPHDp6ssn91X4xys2EFemG9GuJD1bOZmrrrmq2vdLwBEONrZrT2KwGKcgK9Q9CBXkrRR8DyEEgPjqaPw2s0aRamK0g7xRDUhOy0mKQoY90kn0pr2qRvJW9ZcDCwsasNipdXCW4ekGj85NxgHQSowMBCW26t74F9iduEf2bdlIPIbrJ6jaoPXHofizEY+IyDUgglqrOGhG2lvL2EW1aZdO9hdUb+FbwQhIlN56YG09EEvWBlPc0cUj5XP/MgqJv9UeB0Vr75E5kWD5TD+yzK61ReNRQpNtO3Vtaq+2iuUz5DjKMzZXcFFb1WnvbB/wIeiSPGDts25l4mo+7Rv2rpv2Nalb65CO2SQUcS9L6XfOi/RouIX8ptp4/y2x+z0xPi8xhdTbOTxzx9yw2Nm2tOi1Y1mplktKUDBOU2DTT1Ut2WykcdUapYkcZ86zRtduVFxFDy9TkNBkvllSHAduhiuHlVecRSVX4KqPMcBXeCmFN2eiDRgXaNKDzt4ux8kPtYcvEU+uNaJldtd11adWCE+BZGHaUYQl82UeKu0f8PyWPW+KVSS+4Lkc55HMo2C9DhLUPpbsEv6ZS9RLT2ZmrGairB4LhadnAZY+XDFg/+i7ca5zCBnNyCqv2y3ke2o0naNT2q4sSj1Z/V1xJPctGJKt1ezChbhE2vfkGIIEjydtPMpYzIBGGmdOedcYVmb9Nlu+iAC9ewNbr0dGK8zp43QUdaOFb5FnZM2mypekkecO5oyF+Vqi3KFIlx5b7SMkcW7EMmPWkOq8eiJkAUU8oVMrFlqDP63Cj/+iVeXcrH+LVNJbk+bkWbDBtnWY6vBomn3s60cq2oUZTs9br+K4O+jDoNq4U3NltdE0XXtiYfdT+Yju00GDfnAdlvP+mpytHna59ijrB6yOcc8PxKI7t+2hhqDsdoazoxYfxJUg0j+qfE4YjMCm7oUl5dfFCNLqSTQTj3klS6VZr0Fpq22sx09bxeYMNfSHlzLFMp1TdKekHZ26y+bi7pe1BOubEJhpegn2XMzwsYM2UeBrY3mVFsO9mpHPGFD/C1N5lIdwwNf9rLiaR6LlUt2zUVWi2APfH2Y2pZhJ7Uy39q3Mq3mtHsypjz8o05/+EtRyk4r2jVN+muNb7ta/nBndPAkOz/05CRd/oRTsnriAbU6M16ghpPNonvyO09QBohm3H00i0wv2EMf+J2/eF5yPvR9lKy+AbPB/eH+dCNOkwT9AOQbkYgB3/rqPYhMdHjyPY1f8GTwMkTipmul/xUAnd7yay/ar8rMaabyD3DYswgAAAB4nGNgZGBgcGWwYOBhUGFgZwDxEICRgREAEaAAuQAAAAAAAAAAAAAjAEUAagCJAJ8AswDWAO0BAgEXAT4BTQFqAYcBpAG+AecCCgIwAkICWAJ6Ap0CyALjAwQDIwNAA1YDcQOQA6oDyQPfA/oEFQQ1BEgEYQR1BJIEqwTGBN4E/AURBSUFPwVgBYsFpgXDBesGAAYlBksGbQaNBrIG0Ab+ByMHOAdNB1kHZgezAAEAAAADAACGiqF3Xw889QADA+gAAAAA1Ccg9gAAAADUduOS/Nb+igPoA+gAAAAHAAIAAAAAAAB4nGN+wVDLgAlqkUh0UUwZmOpaNJlaJIxdJwT8AkMGAGMvCjN4nGNgZGBgfsHAACL/XAOzGRlQASMAcBUElwAAeJxjYGF+wTiBgZWBgamLKYKBgcEbQjPGMRgxHgLyQVIwwMiABJwjg1wZDjAoKKgxvwDxgeaUwdQwvQOLKTAwAwAk8QucAAAAeJxjYGBgYmBgYAZiESDJCKZZGGKAtBCDAFCEiUGRQZVBnUGPwZIhiqFKQe3/f6CcAlTMgMGRIREqJs8gA9TL9v/g/90PpIAmCTGgA0YGRwBvBA1zeJyNkE9LQkEUxX+Tr8RNHyBaDK0MVDQ3gRD9oZYhKYLuRB9alC/UivoEfcY+iOvO3DdgtXjE8GbOnHvOO/cOUGZECZdUgC99OXYc6pbjHfbZRFzizCURJ9TcZcS7HLhFxHtU3SdXZDzzzpJ7ZsxZ4zmhSUu7py8m1dlVPWWl5elJM9Y9V3ZjNeNBiomxF7zonItbmqMqPmOqlHM+hBZStjmlYWjNMTWp3tRBcHnuLCuV+1X7VMyNucK/b5X9ZD0dFXZVXA0JM3X5aGxbnTRtdfQeQ1Wvhbb+rTt463/cxW/zWzuwqVaaNMzjfyT/M+0blAxPy3icY2BmAIP/WxmMGLAAACzCAeoAAAEAAf//AA94nGNgZGBg4GJQY9BgYHJx8wlh4MtJLMljkGBgAYoz/P/PAAcAbZcFXQAAAA==) format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+#puget-preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	background: #121614;
+	opacity: 1;
+	pointer-events: none; /* never eats the tap that unlocks audio / reaches Godot */
+	transition: opacity 450ms ease-out;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#puget-preloader.pp-fading {
+	opacity: 0;
+}
+
+#puget-preloader.pp-hidden {
+	display: none;
+}
+
+#puget-preloader .pp-safe {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+#puget-preloader .pp-stack {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	/* Optical centering: lift the group slightly above geometric center. */
+	transform: translateY(-2vh);
+}
+
+#puget-crest {
+	display: block;
+	width: calc(var(--pp-px, 4) * 48px);
+	height: calc(var(--pp-px, 4) * 46px);
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+	-webkit-user-drag: none;
+	pointer-events: none;
+}
+
+#puget-wordmark {
+	margin-top: calc(var(--pp-px, 4) * 5px);
+	font-family: 'Puget Pixel', 'Press Start 2P', 'Courier New', monospace;
+	font-weight: 400;
+	font-size: 20px;
+	line-height: 1;
+	letter-spacing: 0.42em;
+	/* letter-spacing adds a trailing gap; pad left so the word stays optically centered */
+	padding-left: 0.42em;
+	color: #F2EBDC;
+	text-shadow: 2px 2px 0 #0B0E0C;
+	-webkit-font-smoothing: none;
+}
+
+#puget-track {
+	position: relative;
+	margin-top: calc(var(--pp-px, 4) * 7px);
+	width: 176px;
+	height: 6px;
+	box-sizing: content-box;
+	background: #1E2622;
+	border: 2px solid #3B2F24;
+	overflow: hidden;
+}
+
+#puget-bar {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 0%;
+	background: #EAB33B;
+	transition: width 320ms ease-out;
+}
+
+#puget-track.pp-indeterminate #puget-bar {
+	width: 34%;
+	transition: none;
+	animation: puget-indet 1.25s ease-in-out infinite;
+}
+
+@keyframes puget-indet {
+	0% { left: -34%; }
+	100% { left: 100%; }
+}
+
+#puget-caption {
+	margin-top: calc(var(--pp-px, 4) * 4px);
+	font-family: 'Puget Pixel', 'Press Start 2P', 'Courier New', monospace;
+	font-weight: 400;
+	font-size: 8px;
+	line-height: 1.4;
+	letter-spacing: 0.06em;
+	color: #B8C2B8;
+	white-space: nowrap;
+}
+
+/* Short landscape phones (e.g. 844x390): 3x crest so the stack breathes vertically. */
+@media (max-height: 480px) {
+	#puget-preloader { --pp-px: 3; }
+	#puget-preloader .pp-stack { transform: translateY(-1vh); }
+	#puget-wordmark { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#puget-bar { transition: none; }
+	#puget-track.pp-indeterminate #puget-bar { animation-duration: 2.4s; }
+}
+
+/* Godot's own #status splash stays hidden behind Beat 0; only its failure notice is shown. */
+#status.pr-beat0-notice {
+	z-index: 30;
+	background-color: #121614 !important;
+}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
+<script>
+/* CE-27 Part 1 raised phone resolution: crisp HiDPI up to 2x devicePixelRatio (iPhone Retina),
+   capped at 2.0 so 3x DPR phones do not pay 3x fill-rate. Godot reads window.devicePixelRatio
+   for its canvas backing store (allow_hidpi = true), so clamp it before the engine loads. */
+(function () {
+	try {
+		var nativeDpr = window.devicePixelRatio || 1;
+		var cap = 2.0;
+		Object.defineProperty(window, 'devicePixelRatio', {
+			configurable: true,
+			get: function () { return Math.min(nativeDpr, cap); }
+		});
+		window.__pugetDpr = { native: nativeDpr, cap: cap, used: Math.min(nativeDpr, cap) };
+	} catch (e) { /* leave the native ratio if it cannot be redefined */ }
+}());
+</script>
 <script>
 /* Puget Roots demo shell helpers: iOS audio unlock, safe-area bridge, resize tracking. */
 (function () {
@@ -235,7 +391,7 @@ html {
 	/* touchend / pointerup / click / keydown / mouseup are user activations on iOS; touchstart is not. */
 	/* CIE-10: touchstart is added too, so a context made later (or left suspended) is kicked on the
 	   first contact; touchend / pointerup stay the reliable iOS user activations. */
-	['touchstart', 'touchend', 'pointerup', 'mouseup', 'click', 'keydown'].forEach(function (t) {
+	['pointerdown', 'touchstart', 'touchend', 'pointerup', 'mouseup', 'click', 'keydown'].forEach(function (t) {
 		win.addEventListener(t, function (ev) {
 			st.gestures++; st.last_gesture = t;
 			setSession();
@@ -266,6 +422,17 @@ html {
 		if (!doc.hidden && st.gestures > 0 && st.contexts.some(function (c) { return c.state !== 'running'; })) { tryResume('watchdog'); }
 	}, 1000);
 	setSession();
+	/* CIE-17: Beat 0 startup API reuses the same unlock path (resume + 1-sample silent buffer). */
+	window.__pr_audio_unlock = function (why) {
+		st.gestures++; st.last_gesture = why || 'api';
+		setSession();
+		startSilent();
+		tryResume(why || 'api', true);
+		return st.contexts.length === 0 || st.contexts.every(function (c) { return c.state === 'running'; });
+	};
+	window.__pr_audio_unlocked = function () {
+		return st.gestures > 0 && st.contexts.every(function (c) { return c.state === 'running'; });
+	};
 
 	/* ---------- Safe-area insets (read by Godot through JavaScriptBridge) ---------- */
 	var probe = null;
@@ -346,6 +513,17 @@ html {
 			Your browser does not support JavaScript.
 		</noscript>
 
+		<div id="puget-preloader" role="progressbar" aria-label="Loading Puget Sound..." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+			<div class="pp-safe">
+				<div class="pp-stack">
+					<img id="puget-crest" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAuCAYAAABu3ppsAAAEMklEQVR4nO1Zv2sTURz/nNStkAxSUId2CA4FyTmkWHtDhzYgXboVCgEhOJ2CgxnsH9AOdSiUTrFQCAS6dZGAqeBwWLCDjXMGO1ghOiSgXVp4Duf3/N733rtcklql5APhcu/lfX+878/3AgwxxBBDXAm4eVsNMj9EvzDtrJu31fqyo9aXHeN83PpLhxS01/dLBwnAd5AL1c/8EEmg20UAaFf87+2K7/czk3dCHzkv15MlenWta4MoU6p6FgmWLngWMd87amHRHsOiPYbXL/znwlorEK5U9Syp+NabI0vHoxtGkv6QmH/+/iM0ni74wpAgHKWqZ5Wqf9Y+fhimRfNx9P8apBvQs11xlDpw1czknSCNkgupAzdwJdP6XmE029nJjrp+65G1vuwobnJiRrsJ+FZQB24ggFOsa2l62/MAgE6zERonK3K4eVtN3BgFEHa5xApISEXaFUeVaz5xdeAqEmphzfd/HfaOWhEluAsSPR0/E4xBLCslD1juwzSWymQD4aftm9rPoj0Gp1gPhE9lskHslGvRGOH8Tegr8glJ3MYEskQgyPRWrCzk0nI8koXcvK0opXEztiuOShf8HS/XgOdPs+g0G0hlssHa2w/mMDV1L1bwDx8+4sv7fQAIrZf0S1UvFH/PHm1E5AMSWIAToeCloOWucD6ew+zcajdyAIB3+ysAgJ9vXwXrAeDlZgNEX8dfh8QuJPM833mCU6xj0R7D3lErEJIwO7cazEn3AcKZqVzzn1xwkyKJK3G55u9MueYLTww7zQbOx3PaNSPHhxg5PoyM0+/Px3MhwVOZLHgm4jBZITYL8X6eE+DCS6EklrZVRAl65+PcouSqvG8ywajAxI3R36X+TxCTGTkz+q7badx1sbvxJKIcf6f1nWYDnWYjxFPWhZ4UIFAe5nmaB6+sqklAynIXkhYAfOF5HdLR6qsO8PxPggDhQH23v4KR40MsbSvsFi1jgEvLdasHEhELmE5QvJ/XxYDWhQDsFq2IC+ligGhxv+eZz3SGjijAiwQVEyDc73NzE2NdEJ+P54zjcj13Rx4DxJPkkueGC68DSXCRdSDxgUaW93YFinYtlcnCKdYTtxJOsR7qSmkzyMrc8gRTEBsVkP243A1izpE7/YT77W+xCqjTr/iiWesr4QX0/YwXrUESPZ0HODHeRpMyC2utRLS87flI+uw0G5G8n+Q8YPwBdX28+6OOkTd17YqjuBA8GLmLxc1LmrIOxB34BzoPEGRd6AW95n2JxM0cv7fheXp92VHW9JbFa4OuTpjmZc433TsNrICsD0C4vUgXPOvlZrQt0OX5dMGzrOktS66XPAeKAQl+b6PzSV4ndHm823wcfdNxMhHOTnZizWi63+n12S/6DiDTvY28hQOiR0Sa11ni0tDtvl8eRuT7P/+/YPj/wP8G3f3+Rdz/X3n8Aqduh0plpAUIAAAAAElFTkSuQmCC" data-crest-src="bubba_lantern_crest.png" width="48" height="46" alt="" aria-hidden="true" decoding="sync">
+					<div id="puget-wordmark">BUBBA</div>
+					<div id="puget-track" class="pp-indeterminate"><div id="puget-bar"></div></div>
+					<div id="puget-caption">Loading Puget Sound...</div>
+				</div>
+			</div>
+		</div>
+
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
@@ -353,8 +531,147 @@ html {
 		</div>
 
 		<script src="index.js"></script>
+<script>
+/* CIE-17 Beat 0 preloader controller + window.PugetStartup API.
+   Beat 0 stays up while Godot downloads, boots and warms Beat 1. Godot calls
+   window.PugetStartup.markBeat1Ready() after Beat 1's first live-world frame is drawn;
+   the overlay then fades out over 450 ms. If a build never calls it, a fallback fades
+   the overlay ~3.5 s after startGame resolves so nobody is stuck on Beat 0. */
+(function () {
+	'use strict';
+	var win = window, doc = document;
+	var FALLBACK_MS = 3500;
+	var FADE_MS = 450;
+	var DOWNLOAD_SHARE = 1.0; /* download maps linearly to 0..100% */
+
+	var overlay = doc.getElementById('puget-preloader');
+	var track = doc.getElementById('puget-track');
+	var bar = doc.getElementById('puget-bar');
+	var caption = doc.getElementById('puget-caption');
+	var crest = doc.getElementById('puget-crest');
+
+	var shown = 0;          /* monotonic displayed ratio 0..1 */
+	var fading = false;
+	var hidden = false;
+	var fallbackTimer = 0;
+	var hideTimer = 0;
+	var log = [];
+
+	function note(m) { log.push(Math.round(performance.now()) + 'ms ' + m); if (log.length > 30) log.shift(); }
+
+	/* Crest: the inline data-URI is the Art Director's Bubba lantern crest (48x46, from
+	   /workspace/art-previews/gen_startup_preview.py), so there is no network request and never a
+	   broken-image icon. To use a revised PNG instead, replace the <img> src with its filename
+	   (e.g. src="bubba_lantern_crest.png") and ship that file beside index.html. */
+	if (crest) { crest.setAttribute('data-crest-source', (crest.getAttribute('src') || '').indexOf('data:') === 0 ? 'inline' : 'file'); }
+
+	function render(indeterminate) {
+		if (indeterminate && shown <= 0) {
+			track.classList.add('pp-indeterminate');
+		} else {
+			track.classList.remove('pp-indeterminate');
+			bar.style.left = '0';
+			bar.style.width = (shown * 100).toFixed(2) + '%';
+		}
+		overlay.setAttribute('aria-valuenow', String(Math.round(shown * 100)));
+	}
+
+	function setProgress(ratio, label) {
+		var r = Number(ratio);
+		if (!isFinite(r)) { return shown; }
+		if (r > 1) { r = r / 100; } /* tolerate 0..100 input */
+		r = Math.max(0, Math.min(1, r));
+		if (r > shown) { shown = r; }
+		if (typeof label === 'string' && label.length) { caption.textContent = label; }
+		render(false);
+		return shown;
+	}
+
+	function onDownloadProgress(current, total) {
+		if (fading) { return; }
+		current = Number(current); total = Number(total);
+		if (current > 0 && total > 0) {
+			setProgress(Math.min(1, current / total) * DOWNLOAD_SHARE);
+		} else {
+			render(true); /* unknown length: indeterminate sweep until real numbers arrive */
+		}
+	}
+
+	function finishHide() {
+		if (hidden) { return; }
+		hidden = true;
+		overlay.classList.add('pp-hidden');
+		overlay.setAttribute('aria-hidden', 'true');
+		note('hidden');
+	}
+
+	function markBeat1Ready(why) {
+		if (fading) { return false; }
+		fading = true;
+		if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+		shown = 1;
+		render(false);
+		overlay.style.pointerEvents = 'none';
+		note('fade start (' + (why || 'markBeat1Ready') + ')');
+		/* let the 100% bar paint for one frame before the cross-fade */
+		var start = function () {
+			overlay.classList.add('pp-fading');
+			overlay.addEventListener('transitionend', function (ev) {
+				if (ev.target === overlay && ev.propertyName === 'opacity') { finishHide(); }
+			});
+			hideTimer = setTimeout(finishHide, FADE_MS + 150);
+		};
+		if (win.requestAnimationFrame) { win.requestAnimationFrame(function () { win.requestAnimationFrame(start); }); }
+		else { setTimeout(start, 32); }
+		return true;
+	}
+
+	function armFallback() {
+		if (fading || fallbackTimer) { return; }
+		fallbackTimer = setTimeout(function () {
+			fallbackTimer = 0;
+			markBeat1Ready('fallback timeout');
+		}, FALLBACK_MS);
+	}
+
+	function showFailure() {
+		/* Engine failed: drop Beat 0 so Godot's notice is readable. */
+		if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+		fading = true;
+		finishHide();
+		var st = doc.getElementById('status');
+		if (st) { st.classList.add('pr-beat0-notice'); }
+	}
+
+	win.PugetStartup = {
+		version: 1,
+		markBeat1Ready: function () { return markBeat1Ready('markBeat1Ready'); },
+		setProgress: setProgress,
+		onDownloadProgress: onDownloadProgress,
+		engineStarted: armFallback,
+		showFailure: showFailure,
+		unlockAudio: function () {
+			return typeof win.__pr_audio_unlock === 'function' ? win.__pr_audio_unlock('PugetStartup.unlockAudio') : false;
+		},
+		isAudioUnlocked: function () {
+			return typeof win.__pr_audio_unlocked === 'function' ? win.__pr_audio_unlocked() : false;
+		},
+		state: function () {
+			return {
+				progress: shown, fading: fading, hidden: hidden,
+				opacity: win.getComputedStyle(overlay).opacity,
+				pointerEvents: win.getComputedStyle(overlay).pointerEvents,
+				fallbackArmed: !!fallbackTimer,
+				crest: crest.getAttribute('data-crest-source') || 'inline',
+				log: log.slice()
+			};
+		}
+	};
+	render(true);
+}());
+</script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34779980,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34895788,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -444,6 +761,9 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
+				if (window.PugetStartup) {
+					window.PugetStartup.onDownloadProgress(current, total);
+				}
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
@@ -454,7 +774,18 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
-		}, displayFailureNotice);
+			/* CIE-17: keep Beat 0 up until Godot reports Beat 1's first live frame
+			   (window.PugetStartup.markBeat1Ready()); fallback timer guards older builds. */
+			if (window.PugetStartup) {
+				window.PugetStartup.setProgress(1);
+				window.PugetStartup.engineStarted();
+			}
+		}, function (err) {
+			if (window.PugetStartup) {
+				window.PugetStartup.showFailure();
+			}
+			displayFailureNotice(err);
+		});
 	}
 }());
 		</script>
