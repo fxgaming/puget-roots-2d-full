@@ -11,7 +11,12 @@
 		<meta name="theme-color" content="#121614">
 		<meta name="format-detection" content="telephone=no">
 		<link rel="manifest" href="manifest.webmanifest">
-		<link rel="icon" href="data:,">
+		<!-- CIE-19: real favicon (was the blank data:, override, which won over the engine icon in some browsers). -->
+		<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+		<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+		<!-- CIE-19: start the engine download while the HTML/JS bootstrap is still parsing (same-origin files exported next to index.html). -->
+		<link rel="preload" as="fetch" crossorigin href="index.wasm">
+		<link rel="preload" as="fetch" crossorigin href="index.pck">
 		<title>Puget Roots</title>
 		<style>
 html, body {
@@ -60,6 +65,9 @@ html {
 	user-select: none;
 	-webkit-touch-callout: none;
 	-webkit-tap-highlight-color: transparent;
+	/* CIE-19: nearest-neighbour upscale so pixel art stays crisp when the canvas is scaled. */
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
 }
 
 #canvas:focus {
@@ -460,6 +468,56 @@ html {
 		return r;
 	};
 
+	/* ---------- CIE-19: live CSS safe-area bridge (window.__pugetSafeArea) ----------
+	   A hidden, zero-layout-impact probe whose padding is the env(safe-area-inset-*) values.
+	   window.__pugetSafeArea = {top, right, bottom, left} in CSS px, refreshed on load, resize,
+	   orientationchange and visualViewport resize. window.__pugetSafeAreaJson() returns the same
+	   as a JSON string so Godot JavaScriptBridge.eval can read it in one call. Honours the same
+	   test overrides as __pr_safe_insets (window.__pr_safe_override or ?safe=t,r,b,l). */
+	var pugetProbe = null;
+	var pugetSafe = {top: 0, right: 0, bottom: 0, left: 0};
+	win.__pugetSafeArea = pugetSafe;
+	function ensurePugetProbe() {
+		if (pugetProbe || !doc.body) { return; }
+		pugetProbe = doc.createElement('div');
+		pugetProbe.id = 'puget-safe-area-probe';
+		pugetProbe.setAttribute('aria-hidden', 'true');
+		pugetProbe.style.cssText = 'position:fixed;inset:0;pointer-events:none;visibility:hidden;' +
+			'padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)';
+		doc.body.appendChild(pugetProbe);
+	}
+	function refreshPugetSafeArea() {
+		try {
+			var o = win.__pr_safe_override, q = qs.get('safe');
+			if (!o && q) { var p = q.split(',').map(Number); o = {top: p[0], right: p[1], bottom: p[2], left: p[3]}; }
+			if (o) {
+				['top', 'right', 'bottom', 'left'].forEach(function (k) { pugetSafe[k] = Math.max(0, +o[k] || 0); });
+			} else {
+				ensurePugetProbe();
+				if (pugetProbe) {
+					var cs = win.getComputedStyle(pugetProbe);
+					pugetSafe.top = parseFloat(cs.paddingTop) || 0;
+					pugetSafe.right = parseFloat(cs.paddingRight) || 0;
+					pugetSafe.bottom = parseFloat(cs.paddingBottom) || 0;
+					pugetSafe.left = parseFloat(cs.paddingLeft) || 0;
+				}
+			}
+		} catch (e) { /* keep the last values */ }
+		return pugetSafe;
+	}
+	win.__pugetSafeAreaJson = function () {
+		var a = refreshPugetSafeArea();
+		return JSON.stringify({top: a.top, right: a.right, bottom: a.bottom, left: a.left});
+	};
+	if (doc.readyState === 'loading') { doc.addEventListener('DOMContentLoaded', refreshPugetSafeArea); }
+	else { refreshPugetSafeArea(); }
+	win.addEventListener('load', refreshPugetSafeArea);
+	win.addEventListener('resize', refreshPugetSafeArea);
+	win.addEventListener('orientationchange', function () {
+		refreshPugetSafeArea(); setTimeout(refreshPugetSafeArea, 50); setTimeout(refreshPugetSafeArea, 400);
+	});
+	if (win.visualViewport) { win.visualViewport.addEventListener('resize', refreshPugetSafeArea); }
+
 	/* ---------- Resize tracking (iframe on itch, orientation change, Safari toolbars) ---------- */
 	var lw = 0, lh = 0;
 	function pump() {
@@ -671,7 +729,7 @@ html {
 }());
 </script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34897900,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":34970856,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
