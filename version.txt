@@ -1,5 +1,5 @@
-sha: 724b9a73d4c3ad55ea8c5e83a97115f5518baf77
-sha_short: 724b9a7
+sha: fccbc7e9e409fd26b171ac55713cebf9ad7af3f2
+sha_short: fccbc7e
 branch: agent/puget-roots-2d-full
-built_utc: 2026-12-26T22:35:23Z
-built_pacific: 2026-12-26 14:35:23 PST
+built_utc: 2026-12-27T03:57:09Z
+built_pacific: 2026-12-26 19:57:09 PST
