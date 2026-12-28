@@ -8,7 +8,7 @@
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 		<meta name="apple-mobile-web-app-title" content="Puget Roots">
-		<meta name="theme-color" content="#000000">
+		<meta name="theme-color" content="#2f3c47">
 		<meta name="format-detection" content="telephone=no">
 		<link rel="manifest" href="manifest.webmanifest">
 		<!-- Real favicon (the engine icon alone is ignored by some browsers). -->
@@ -87,7 +87,7 @@ html {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #2f3c47;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -137,6 +137,63 @@ html {
 	padding: 1rem;
 	text-align: center;
 	z-index: 1;
+}
+
+/* M16: branded PNW boot splash / loading card (cedar, sage, parchment). */
+#status {
+	background-color: #2f3c47;
+	background-image: linear-gradient(180deg, #3b4d45 0%, #2f3c47 60%, #26323a 100%);
+}
+
+#status-splash {
+	display: none !important;
+}
+
+#pnw-boot {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 1.4rem 1.8rem 1.2rem;
+	background: #fff4d6;
+	border: 4px solid #8b5a3c;
+	outline: 2px solid #3b2a26;
+	box-shadow: 0 6px 0 #3b2a26;
+	color: #3b2a26;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	text-align: center;
+	image-rendering: pixelated;
+	max-width: min(86vw, 22rem);
+}
+
+#pnw-boot .pnw-sprout {
+	width: 64px;
+	height: 64px;
+	image-rendering: pixelated;
+}
+
+#pnw-boot .pnw-title {
+	font-size: 1.6rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: #6b4630;
+}
+
+#pnw-boot .pnw-sub {
+	font-size: 0.85rem;
+	color: #4a6b52;
+}
+
+#status-progress {
+	position: static;
+	width: 12rem;
+	margin: 0.2rem 0 0;
+	height: 0.7rem;
+	accent-color: #7fc85a;
+}
+
+#status-notice {
+	margin-top: 0.8rem;
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -427,13 +484,27 @@ html {
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<div id="pnw-boot" role="status" aria-label="Loading Puget Roots">
+				<svg class="pnw-sprout" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+					<rect x="7" y="6" width="2" height="8" fill="#4a6b52"/>
+					<rect x="3" y="3" width="4" height="2" fill="#7fc85a"/>
+					<rect x="2" y="4" width="5" height="2" fill="#7fc85a"/>
+					<rect x="4" y="2" width="3" height="1" fill="#9ad873"/>
+					<rect x="9" y="2" width="4" height="2" fill="#7fc85a"/>
+					<rect x="9" y="4" width="5" height="2" fill="#7fc85a"/>
+					<rect x="10" y="1" width="3" height="1" fill="#9ad873"/>
+					<rect x="4" y="13" width="8" height="2" fill="#8b5a3c"/>
+				</svg>
+				<div class="pnw-title">Puget Roots</div>
+				<div class="pnw-sub">A cozy farm by the Sound</div>
+				<progress id="status-progress"></progress>
+			</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":25115920,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":25131772,"index.wasm":38047590},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
