@@ -1,7 +1,7 @@
 {
-  "name": "Puget Roots (Demo)",
+  "name": "Puget Roots",
   "short_name": "Puget Roots",
-  "description": "A short Puget Roots demo.",
+  "description": "A cozy farming life sim on the Puget Sound.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -11,8 +11,8 @@
     "standalone"
   ],
   "orientation": "any",
-  "background_color": "#121614",
-  "theme_color": "#121614",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "icon-192.png",
